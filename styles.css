@@ -1,0 +1,82 @@
+@import "tailwindcss";
+/* Design tokens mapped to CSS variables for global theming */
+:root {
+  /* Brand colors (dark mode default) */
+  --color-primary: #3B82F6; /* blue */
+  --color-primary-light: #60A5FA;
+  --color-secondary: #14B8A6; /* teal */
+  --color-secondary-light: #2DD4BF;
+  --color-accent: #F59E0B; /* amber */
+  --color-accent-light: #FBBF24;
+
+  /* Neutrals */
+  --color-background: #0B1220; /* deep navy for dark backgrounds */
+  --color-surface: #111827; /* dark surface for cards */
+  --color-text: #F5F7FA; /* high-contrast light text */
+  --color-border: #374151; /* subtle border */
+  --color-ring: #6B7280; /* focus ring neutral */
+
+  /* Shadows */
+  --shadow-color: 59, 130, 246; /* RGB from primary */
+
+  /* Gradients (generate from assigned brand colors) */
+  --gradient-primary-accent: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  --gradient-primary-secondary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+}
+
+/* Light theme overrides */
+:root[data-theme='light'] {
+  --color-background: #F5F7FA; /* light background */
+  --color-surface: #FFFFFF; /* light surface */
+  --color-text: #0B1220; /* dark text for light theme */
+  --color-border: #E5E7EB; /* light border */
+  --color-ring: #9CA3AF; /* light ring */
+}
+
+/* Global element resets and base styles */
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, "Segoe UI Symbol", sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-light);
+  border-radius: 4px;
+}
+
+/* Utility helpers that may be reused */
+.shadow-primary {
+  box-shadow: 0 10px 20px rgba(var(--shadow-color), 0.25);
+}
+
+.glass-surface {
+  background: color-mix(in oklab, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+/***** Component tokens *****/
+/**** Inputs ****/
+.input-focus-primary:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
